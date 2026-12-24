@@ -17,11 +17,12 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate first: never write an entry that breaks the 140-char limit.
+    assert 1 <= len(ENTRY) <= 140
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
         fh.write(ENTRY)
-    assert 1 <= len(ENTRY) <= 140
     print(f"entry written ({len(ENTRY)} chars)")
 
 
